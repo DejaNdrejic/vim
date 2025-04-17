@@ -34,4 +34,10 @@ nnoremap <leader>ef :vsplit %<CR>
 nnoremap <leader>so :echo "Sourcing current file"<CR>:source %<CR>
 
 " enter snippet(trigger with Space in insert mode)
-inoremap <silent><expr> <Tab> ExpandSnippet()
+inoremap <silent> <C-j> <C-r>=ExpandSnippet()<CR>
+nnoremap <silent> <C-j> i<C-r>=ExpandSnippet()<CR><Esc>
+
+" YCM
+nnoremap <leader>jd :YcmCompleter GoTo<CR>
+nnoremap <leader>jr :YcmCompleter GoToReferences<CR>
+

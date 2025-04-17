@@ -1,41 +1,61 @@
 " functions
 " -------------------------------------------------------------------------------------------------------
-
 " SNIPPETS
-let g:snippets_dir = '~/.vim/snippets'
+" Global config - set in .vimrc
+if !exists('g:snippets_dir')
+  let g:snippets_dir = expand('~/.vim/snippets')
+endif
+
 let g:loaded_snippets = {}
 
-" Global function definition
 function! LoadSnippets()
-  let l:ft = &filetype
-  if empty(l:ft) | return | endif
+  " Initialize buffer storage
+  if !exists('b:snippets')
+    let b:snippets = {}
+  endif
 
+  " Get current filetype
+  let l:ft = &filetype
+  if empty(l:ft) || !isdirectory(g:snippets_dir)
+    return
+  endif
+
+  " Load only once per filetype
   if !has_key(g:loaded_snippets, l:ft)
-    let l:snippet_file = expand(g:snippets_dir) . '/' . l:ft . '.vim'
+    let l:snippet_file = g:snippets_dir . '/' . l:ft . '.vim'
+    
     if filereadable(l:snippet_file)
-      execute 'source ' . l:snippet_file
-      let g:loaded_snippets[l:ft] = 1
+      try
+        execute 'source ' . fnameescape(l:snippet_file)
+        let g:loaded_snippets[l:ft] = 1
+      catch
+        echoerr 'Error loading snippets: ' . v:exception
+      endtry
     endif
   endif
 endfunction
 
-" Snippet expansion function
 function! ExpandSnippet()
-  if pumvisible() || !exists('b:snippets')
-    return "\<Tab>" 
+  if !exists('b:snippets') || empty(b:snippets) || mode() != 'i'
+    return ''
   endif
-  
-  let l:line = getline('.')[0:col('.')-2]
-  let l:last_word = matchstr(l:line, '\S\+$')
 
-  for [l:trigger, l:expansion] in items(b:snippets)
-    if l:line ==# l:trigger || l:last_word ==# l:trigger
-      let l:backspaces = repeat("\<BS>", strlen(l:trigger))
-      return l:backspaces . l:expansion
-    endif
-  endfor
-  
-  return "\<Tab>"
+  let l:line = getline('.')[0 : col('.')-2]  " Text before cursor
+  let l:trigger = matchstr(l:line, '\S\+$')   " Last word before cursor
+
+  " Check full line match first, then partial
+  if has_key(b:snippets, l:line)
+    let l:expansion = b:snippets[l:line]
+    let l:backspaces = strlen(l:line)
+  elseif has_key(b:snippets, l:trigger)
+    let l:expansion = b:snippets[l:trigger]
+    let l:backspaces = strlen(l:trigger)
+  else
+    return ''
+  endif
+
+  " Delete trigger and insert expansion
+  return repeat("\<BS>", l:backspaces) . l:expansion
 endfunction
 
 " GIT

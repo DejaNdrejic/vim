@@ -1,3 +1,4 @@
+if !exists('b:snippets') | let b:snippets = {} | endif
 let b:snippets = {
       \ 'psvm': "public static void main(String[] args) {\n}\eO",
       \ 'sout': "System.out.println();\ehi",

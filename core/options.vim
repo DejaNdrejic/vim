@@ -66,10 +66,10 @@ set statusline+=%c
 set backspace=indent,eol,start
 
 " Set the width of a tab character to 4 spaces.
-set tabstop=4
+set tabstop=2
 
 " Set the number of spaces inserted for a tab in insert mode.
-set softtabstop=4
+set softtabstop=2
 
 " Enable smart tabbing (e.g., tabs at the start of a line, spaces elsewhere).
 set smarttab
@@ -86,8 +86,11 @@ set viminfo='1000,<50,s100,h
 " Automatically indent new lines to match the previous line.
 set autoindent
 
+" Content aware indentaion
+set smartindent
+
 " Set the number of spaces for each step of (auto)indent.
-set shiftwidth=4
+set shiftwidth=2
 
 " Display line numbers for easier navigation.
 set number
@@ -120,9 +123,12 @@ set history=1000
 " Disables the intro message when starting Vim.
 " Abbreviate everything you can
 " Don't show ins-completion menu messages 
-set shortmess+=I
 set shortmess+=a
-set shortmess+=c
+set shortmess+=cI
+
+" disable flash & beeps
+set noerrorbells
+set visualbell t_vb=
 
 " Automatically save files before running commands like :make or :next.
 set autowrite
