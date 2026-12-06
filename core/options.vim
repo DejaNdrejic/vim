@@ -41,6 +41,12 @@ set smartcase
 " Show search matches as you type.
 set incsearch
 
+" Color Consistency
+if has("termguicolors")
+    set termguicolors
+endif
+set background=dark
+
 " StatusLine configuration
 set laststatus=2
 set statusline=
@@ -139,8 +145,6 @@ set hidden
 " Make the '~' operator behave like an operator (e.g., ~w to toggle case of a word).
 set tildeop
 
-" Set the background to dark for better contrast with light text.
-set background=dark
 
 " Set the maximum text width to 100 characters for automatic line wrapping.
 set textwidth=80
