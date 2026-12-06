@@ -1,5 +1,6 @@
 let g:netrw_dirhistmax  =10
-let g:netrw_dirhistcnt =3
+let g:netrw_dirhistcnt =4
+let g:netrw_dirhist_4='/home/dexter/autoversion'
 let g:netrw_dirhist_3='/home/dexter/VOZ/VOZILA'
 let g:netrw_dirhist_2='/home/dexter/VOZ/POLICAJAC'
 let g:netrw_dirhist_1='/home/dexter/.config/mpv'
@@ -9,4 +10,3 @@ let g:netrw_dirhist_8='/home/dexter/AI/medAI/testing'
 let g:netrw_dirhist_7='/home/dexter/.config/neomutt'
 let g:netrw_dirhist_6='/home/dexter/vim'
 let g:netrw_dirhist_5='/home/dexter/.config/com.psiexams.psi-bridge-secure-browser/logs'
-let g:netrw_dirhist_4='/home/dexter/.config/com.psiexams.psi-bridge-secure-browser'
